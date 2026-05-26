@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redd Riott</title>
+  <link rel="stylesheet" href="poster.css">
+</head>
+<body>
+
+  <!-- ═══ Couches de fond ═══ -->
+  <div class="bg-texture"  aria-hidden="true"></div>
+  <div class="scanlines"   aria-hidden="true"></div>
+  <div class="vignette"    aria-hidden="true"></div>
+  <p   class="watermark"  aria-hidden="true"><span class="watermark-at">@</span>REDD_RIOTT_BAND</p>
+  <div class="now-playing" id="now-playing" aria-hidden="true">
+    <div class="np-vinyl"></div>
+    <span class="np-title">—</span>
+  </div>
+
+  <!-- ═══ SVG Filters (partagés) ═══ -->
+  <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <defs>
+      <!-- Effet pinceau pour le X et le smiley -->
+      <filter id="brush-rough" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="5" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="5"
+                           xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- ═══ Slides ═══ -->
+  <main id="slides">
+
+    <!-- ─────────────────────────────────────────────────────
+         SLIDE 0 — Concert (réutilisé par la playlist JS)
+    ───────────────────────────────────────────────────────── -->
+    <section class="slide slide--concert" data-duration="20000">
+
+      <!-- Photos bords déchirés -->
+      <div class="torn torn--evan">
+        <img src="assets/images/evan.jpg" alt="Evan">
+        <p class="torn-caption">
+          <span class="torn-role">Guitarist</span>
+          <span class="torn-name">Evan</span>
+        </p>
+      </div>
+      <div class="torn torn--timeo">
+        <img src="assets/images/tim.jpg" alt="Timeo">
+        <p class="torn-caption">
+          <span class="torn-role">Bassist</span>
+          <span class="torn-name">Tim&#233;o</span>
+        </p>
+      </div>
+      <div class="torn torn--lana">
+        <img src="assets/images/lana.jpg" alt="Lana">
+        <p class="torn-caption">
+          <span class="torn-role">Singer</span>
+          <span class="torn-name">Lana</span>
+        </p>
+      </div>
+      <div class="torn torn--paul">
+        <img src="assets/images/paul.jpg" alt="Paul">
+        <p class="torn-caption">
+          <span class="torn-role">Drummer</span>
+          <span class="torn-name">Paul</span>
+        </p>
+      </div>
+
+      <!-- Smiley PNG (bas gauche) -->
+      <div class="concert-smiley" aria-hidden="true">
+        <img src="assets/images/concert-smiley.png" alt="">
+      </div>
+
+      <!-- X PNG (haut droit) -->
+      <div class="concert-x" aria-hidden="true">
+        <img src="assets/images/concert-x.png" alt="">
+      </div>
+
+      <!-- Tag date papier déchiré -->
+      <div class="concert-date">
+        <span>LIVE CONCERT THE<br>05 JUNE 2026</span>
+      </div>
+
+      <!-- Titre -->
+      <h2 class="concert-title">READY FOR<br>THE RIOTT?</h2>
+
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         SLIDE 1 — Fun Fact : Création du groupe
+    ───────────────────────────────────────────────────────── -->
+    <section class="slide slide--funfact" data-duration="30000">
+      <h1 class="ff-title">FUN FACT :</h1>
+      <div class="ff-body">
+        <p class="ff-line ff-line--lg">
+          THE BAND "REDD RIOTT" WAS CREATED<br>ON AUGUST 20, 2025!
+        </p>
+        <p class="ff-line ff-line--md">
+          REHEARSALS ONLY STARTED IN JANUARY<br>
+          BECAUSE SOMEONE DIDN'T GIVE THE<br>
+          MONEY EARLIER HUMHUM...
+        </p>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         SLIDE 2 — Fun Fact : Raiders
+    ───────────────────────────────────────────────────────── -->
+    <section class="slide slide--funfact slide--raiders" data-duration="30000">
+      <h1 class="ff-title">FUN FACT :</h1>
+      <div class="raiders-layout">
+        <p class="ff-line ff-line--md">
+          REDD RIOTT FANS ARE CALLED<br>
+          "RAIDERS," IF YOU WANT TO<br>
+          BECOME ONE TOO, FOLLOW US!
+        </p>
+        <div class="raiders-qr">
+          <img src="assets/images/reddriott-qr.png" alt="QR Code Redd Riott">
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         SLIDE 3 — Fun Fact : Concerts à venir + QR
+    ───────────────────────────────────────────────────────── -->
+    <section class="slide slide--funfact slide--qr" data-duration="30000">
+      <div class="qr-layout">
+        <div class="qr-left">
+          <h1 class="ff-title ff-title--left">FUN FACT :</h1>
+          <p class="ff-line ff-line--md">
+            WE HAVE PLANNED 3 UPCOMING CONCERTS,<br>
+            IF YOU WANT TO KNOW MORE,<br>
+            FOLLOW OUR WHATSAPP CHANNEL<br>
+            OR OUR DISCORD SERVER!
+          </p>
+        </div>
+        <div class="qr-right">
+          <div class="qr-card">
+            <img src="assets/images/whatsapp-qr.png" alt="QR Code WhatsApp">
+          </div>
+          <div class="qr-card">
+            <img src="assets/images/discord-qr.png" alt="QR Code Discord">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         SLIDE 4 — Fun Fact : Pourquoi Redd Riott
+    ───────────────────────────────────────────────────────── -->
+    <section class="slide slide--funfact" data-duration="30000">
+      <h1 class="ff-title">FUN FACT :</h1>
+      <div class="ff-body">
+        <p class="ff-line ff-line--xl">WHY "REDD RIOTT"?</p>
+        <p class="ff-line ff-line--lg">
+          ASK EVAN, I'VE ALREADY<br>
+          FORGOTTEN WHY, LMAO
+        </p>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         SLIDE 5 — Fun Fact : Charente Libre
+    ───────────────────────────────────────────────────────── -->
+    <section class="slide slide--funfact" data-duration="30000">
+      <h1 class="ff-title">FUN FACT :</h1>
+      <div class="ff-body">
+        <p class="ff-line ff-line--lg">
+          WE'LL END UP IN CHARENTE LIBRE!<br>
+          PRETTY SICK ISN'T IT ?
+        </p>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         SLIDE 6 — Fun Fact : Concert Saint-Paul
+    ───────────────────────────────────────────────────────── -->
+    <section class="slide slide--funfact" data-duration="30000">
+      <h1 class="ff-title">FUN FACT :</h1>
+      <div class="ff-body">
+        <p class="ff-line ff-line--lg">
+          DURING OUR UPCOMING CONCERT IN SAINT-PAUL,<br>
+          WE MIGHT PLAY ONE OF OUR SONGS, <br> 
+          WE'LL SEE IF THAT'S POSSIBLE!
+        </p>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         SLIDE 7 — Fun Fact : Follow / Be a Raider
+    ───────────────────────────────────────────────────────── -->
+    <section class="slide slide--funfact slide--follow" data-duration="30000">
+      <h1 class="ff-title">FUN FACT :</h1>
+      <p class="follow-tagline">DON'T FORGET TO FOLLOW US!</p>
+      <div class="follow-layout">
+        <p class="ff-line ff-line--lg follow-side">BE A RAIDER!</p>
+        <div class="follow-qr">
+          <img src="assets/images/reddriott-qr.png" alt="QR Code Redd Riott">
+        </div>
+        <p class="ff-line ff-line--lg follow-side">TO BRING BACK<br>THE RIOTT!</p>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         SLIDE 8 — Fun Fact : Incredible project
+    ───────────────────────────────────────────────────────── -->
+    <section class="slide slide--funfact" data-duration="30000">
+      <h1 class="ff-title">FUN FACT :</h1>
+      <div class="ff-body">
+        <p class="ff-line ff-line--lg">
+          THIS BAND IS ONE OF THE MOST INCREDIBLE PROJECTS<br>
+          I'VE EVER DONE WITH MY FRIENDS, IT'S SO MUCH FUN!
+        </p>
+        <p class="ff-line ff-line--lg">THANKS FOR BEING HERE!</p>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         SLIDE 9 — Last Fun Fact : Thank you Raiders
+    ───────────────────────────────────────────────────────── -->
+    <section class="slide slide--funfact" data-duration="30000">
+      <h1 class="ff-title ff-title--last">LAST FUN<br>FACT :</h1>
+      <div class="ff-body">
+        <p class="ff-line ff-line--lg">
+          THANK YOU, RAIDERS, FOR<br>
+          FOLLOWING US AND BEING<br>
+          PART OF OUR COMMUNITY!
+        </p>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         SLIDE 10 — Fun Fact : Vitesse de progression
+    ───────────────────────────────────────────────────────── -->
+    <section class="slide slide--funfact" data-duration="30000">
+      <h1 class="ff-title">FUN FACT :</h1>
+      <div class="ff-body">
+        <p class="ff-line ff-line--lg">
+          IN LESS THAN A YEAR, WE WENT FROM<br>
+          "LET'S START A BAND" TO ACTUALLY PLAYING ON STAGE.<br>
+          THAT'S INSANE!
+        </p>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         SLIDE 11 — Fun Fact : 6 plateformes + QR
+    ───────────────────────────────────────────────────────── -->
+    <section class="slide slide--funfact slide--raiders" data-duration="30000">
+      <h1 class="ff-title">FUN FACT :</h1>
+      <div class="raiders-layout">
+        <p class="ff-line ff-line--md">
+          WE'RE ON INSTAGRAM,<br>
+          FACEBOOK, THREADS,<br>
+          TIKTOK, WHATSAPP<br>
+          AND DISCORD.<br>
+          BASICALLY EVERYWHERE!
+        </p>
+        <div class="raiders-qr">
+          <img src="assets/images/reddriott-qr.png" alt="QR Code Redd Riott">
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         SLIDE 12 — Fun Fact : Concert à l'Alchimiste
+    ───────────────────────────────────────────────────────── -->
+    <section class="slide slide--funfact" data-duration="30000">
+      <h1 class="ff-title">FUN FACT :</h1>
+      <div class="ff-body">
+        <p class="ff-line ff-line--lg">
+          WE ALREADY PLAYED OUR FIRST CONCERT AT<br>
+          "L'ALCHIMISTE BAR &#192; SON"!<br>
+          AND WE SURVIVED! (idk how actually)
+        </p>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         SLIDE 13 — Fun Fact : Single en cours
+    ───────────────────────────────────────────────────────── -->
+    <section class="slide slide--funfact" data-duration="30000">
+      <h1 class="ff-title">FUN FACT :</h1>
+      <div class="ff-body">
+        <p class="ff-line ff-line--xl">OUR FIRST SINGLE<br>IS COMING!</p>
+        <p class="ff-line ff-line--lg">WE'RE WORKING ON IT,<br>IT'S GONNA BE INSANE!</p>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         SLIDE 14 — Fun Fact : Première répète → concert en 4 mois
+    ───────────────────────────────────────────────────────── -->
+    <section class="slide slide--funfact" data-duration="30000">
+      <h1 class="ff-title">FUN FACT :</h1>
+      <div class="ff-body">
+        <p class="ff-line ff-line--lg">
+          FROM OUR VERY FIRST REHEARSAL IN FEBRUARY<br>
+          TO A FULL CONCERT IN JUNE<br>
+          THAT'S ONLY 4 MONTHS!
+        </p>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         SLIDE 15 — Fun Fact : Répétitions à La Nef
+    ───────────────────────────────────────────────────────── -->
+    <section class="slide slide--funfact" data-duration="30000">
+      <h1 class="ff-title">FUN FACT :</h1>
+      <div class="ff-body">
+        <p class="ff-line ff-line--lg">
+          WE REHEARSE AT<br>
+          "LA NEF" IN ANGOUL&#202;ME!<br>
+          IF YOU HEAR LOUD MUSIC COMING FROM THERE<br>
+          THAT'S US!
+        </p>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         SLIDE 17 — Fun Fact : Our rock gonna bring back the riott
+    ───────────────────────────────────────────────────────── -->
+    <section class="slide slide--funfact" data-duration="30000">
+      <h1 class="ff-title">FUN FACT :</h1>
+      <div class="ff-body">
+        <p class="ff-line ff-line--xl">
+          OUR ROCK IS GONNA<br>
+          BRING BACK<br>
+          THE RIOTT!</p>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         SLIDE 18 — Fun Fact : Deux lycées différents
+    ───────────────────────────────────────────────────────── -->
+    <section class="slide slide--funfact" data-duration="30000">
+      <h1 class="ff-title">FUN FACT :</h1>
+      <div class="ff-body">
+        <p class="ff-line ff-line--lg">
+          WE COME FROM 2 DIFFERENT HIGH<br>
+          SCHOOLS IN ANGOUL&#202;ME!<br>
+          MUSIC BROUGHT US TOGETHER!
+        </p>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         SLIDE 19 — Fun Fact : Site officiel en préparation
+    ───────────────────────────────────────────────────────── -->
+    <section class="slide slide--funfact" data-duration="30000">
+      <h1 class="ff-title">FUN FACT :</h1>
+      <div class="ff-body">
+        <p class="ff-line ff-line--lg">
+          AN OFFICIAL REDD RIOTT<br>
+          WEBSITE IS CURRENTLY<br>
+          IN PREPARATION!<br>
+          STAY TUNED,<br>
+          IT'S COMING SOON!
+        </p>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         SLIDE 20 — Fun Fact : Setlist complète
+    ───────────────────────────────────────────────────────── -->
+    <section class="slide slide--funfact" data-duration="30000">
+      <h1 class="ff-title">FUN FACT :</h1>
+      <div class="ff-body">
+        <p class="ff-line ff-line--lg">
+          WE HAVE A FULL SETLIST READY.<br>
+          EVERY SONG CHOSEN, EVERY DETAIL PLANNED.<br>
+          SEE YOU JUNE 5!
+        </p>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         SLIDE 16 — Fun Fact : WhatsApp 39 abonnés + QR
+    ───────────────────────────────────────────────────────── -->
+    <section class="slide slide--funfact slide--raiders" data-duration="30000">
+      <h1 class="ff-title">FUN FACT :</h1>
+      <div class="raiders-layout">
+        <p class="ff-line ff-line--md">
+          39 PEOPLE ALREADY<br>
+          SUBSCRIBED TO OUR<br>
+          WHATSAPP CHANNEL!<br>
+          JOIN THEM AND NEVER<br>
+          MISS A CONCERT DATE!
+        </p>
+        <div class="raiders-qr">
+          <img src="assets/images/whatsapp-qr.png" alt="QR Code WhatsApp">
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="poster.js"></script>
+</body>
+</html>

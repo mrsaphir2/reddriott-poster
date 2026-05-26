@@ -1,0 +1,711 @@
+/* ════════════════════════════════════════════════════════════
+   REDD RIOTT POSTER — poster.css
+   Cible : Samsung HG28NE460BFXZA — 1366×768 (HD 720p)
+   Série Hospitality, Tizen browser, lecture USB file://
+   → mask-image file:// non supporté (bug connu)
+   → vw/vh s'adaptent auto, clamp() px calibrés pour 768px de haut
+════════════════════════════════════════════════════════════ */
+
+/* @import DOIT être en premier — fallback Bebas Neue (online) */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+
+@font-face {
+  font-family: 'Edo';
+  src: url('assets/fonts/edosz.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+/* ── Tokens ── */
+:root {
+  --rr-red:      #c4001a;
+  --rr-red-glow: rgba(196, 0, 26, 0.7);
+  --rr-orange:   #e06010;
+  --rr-orange-glow: rgba(255, 106, 13, 0.7);
+  --rr-bg:       #070707;
+  --rr-white:    #f4efe6;
+  --rr-beige:    #F5EEDF;
+  --font:        'Edo', 'Bebas Neue', 'Arial Black', sans-serif;
+  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ══════════════════════════════════
+   RESET & BASE
+══════════════════════════════════ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--rr-bg);
+  font-family: var(--font);
+}
+
+/* ══════════════════════════════════
+   FOND TEXTURÉ
+══════════════════════════════════ */
+.bg-texture {
+  position: fixed;
+  inset: 0;
+  background:
+    url('assets/images/bg-texture.png') center / cover no-repeat,
+    radial-gradient(ellipse at 25% 25%, #1c0008 0%, #0a0a0a 55%, #050505 100%);
+  z-index: 0;
+}
+
+/* ══════════════════════════════════
+   SCANLINES CRT
+══════════════════════════════════ */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent         0px,
+    transparent         3px,
+    rgba(0,0,0,0.10)    3px,
+    rgba(0,0,0,0.10)    4px
+  );
+  animation: scanlines-scroll 7s linear infinite;
+  z-index: 1;
+  pointer-events: none;
+}
+@keyframes scanlines-scroll { to { background-position: 0 80px; } }
+
+/* ══════════════════════════════════
+   VIGNETTE
+══════════════════════════════════ */
+.vignette {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 42%, rgba(0,0,0,0.72) 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ══════════════════════════════════
+   FILIGRANE
+══════════════════════════════════ */
+.watermark {
+  position: fixed;
+  bottom: 2.6vh;
+  left: 2.1vw;
+  font-family: var(--font);
+  font-size: clamp(16px, 1.4vw, 28px);
+  letter-spacing: 0.15em;
+  color: var(--rr-orange);
+  opacity: 0.72;
+  z-index: 200;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Le @ n'existe pas dans Edo — on force un font système qui l'a */
+.watermark-at {
+  font-family: 'Arial Black', 'Arial', sans-serif;
+  font-size: 0.85em;   /* légèrement réduit pour s'aligner visuellement avec Edo */
+}
+
+/* ══════════════════════════════════
+   NOW PLAYING
+══════════════════════════════════ */
+.now-playing {
+  position: fixed;
+  bottom: 2.6vh;
+  right: 2.1vw;
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  font-family: var(--font);
+  font-size: clamp(16px, 1.4vw, 28px);
+  letter-spacing: 0.1em;
+  color: var(--rr-orange);
+  opacity: 0.72;
+  z-index: 200;
+  pointer-events: none;
+  user-select: none;
+  max-width: 40vw;
+}
+
+.np-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Mini vinyle CSS animé */
+.np-vinyl {
+  flex-shrink: 0;
+  position: relative;
+  width: 1.8em;
+  height: 1.8em;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    #111        0%   7%,    /* trou central */
+    #eeb694     7%  38%,   /* label rouge */
+    #111        38%  41%,  /* sillon 1 */
+    #2e2e2e     41%  44%,
+    #111        44%  58%,  /* sillon 2 */
+    #2e2e2e     58%  61%,
+    #111        61%  78%,  /* sillon 3 */
+    #2e2e2e     78%  81%,
+    #111        81%  100%  /* bord */
+  );
+  animation: vinyl-spin 2s linear infinite;
+}
+
+/* Triangle blanc décalé du centre → rend la rotation visible */
+.np-vinyl::before {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left:   0.18em solid transparent;
+  border-right:  0.18em solid transparent;
+  border-bottom: 0.30em solid #c4001a;
+  top: 0.28em;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@keyframes vinyl-spin {
+  to { transform: rotate(360deg); }
+}
+
+
+/* ══════════════════════════════════
+   SYSTÈME DE SLIDES
+══════════════════════════════════ */
+#slides {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5vh 4vw;
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 2500ms var(--ease-out);
+  will-change: opacity;
+}
+
+.slide.is-active {
+  opacity: 1;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+/* Garde le slide sortant au-dessus pendant le fondu */
+.slide.is-leaving {
+  z-index: 3;
+}
+
+/* ════════════════════════════════════════════════════════════
+   SLIDE CONCERT
+════════════════════════════════════════════════════════════ */
+.slide--concert {
+  display: block;
+  padding: 0;
+}
+
+/* ── Photos style polaroid ── */
+.torn {
+  position: absolute;
+  background: var(--rr-beige);
+  /* Bordure fine sur 3 côtés, épaisse en bas comme un vrai polaroid */
+  padding: clamp(7px, 0.7vw, 13px) clamp(7px, 0.7vw, 13px) clamp(20px, 1vh, 38px);
+  box-shadow:
+    3px 4px 0   rgba(0,0,0,0.25),
+    6px 10px 28px rgba(0,0,0,0.80);
+}
+
+.torn img {
+  display: block;
+  width:  clamp(170px, 20vw, 384px);
+  height: clamp(170px, 20vw, 384px);
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* Caption polaroid — zone blanche en bas */
+.torn-caption {
+  text-align: center;
+  line-height: 1.15;
+  margin-top: clamp(4px, 0.5vh, 9px);
+}
+
+.torn-role {
+  display: block;
+  font-family: var(--font);
+  font-size: clamp(8px, 1vw, 15px);
+  letter-spacing: 0.14em;
+  color: #7a5a38;
+  opacity: 0.85;
+  padding-top: 1vh;
+}
+
+.torn-name {
+  display: block;
+  font-family: var(--font);
+  font-size: clamp(18px, 2vw, 28px);
+  letter-spacing: 0.06em;
+  color: #1e1008;
+}
+
+/* Evan — haut gauche */
+.torn--evan {
+  top: 5vh; left: 4vw;
+  transform: rotate(-8deg);
+  z-index: 1;
+}
+
+/* Paul — centre gauche */
+.torn--paul {
+  top: 14vh; left: 27vw;
+  transform: rotate(4deg);
+  z-index: 2;
+}
+
+/* Lana — centre droit */
+.torn--lana {
+  top: 4vh; left: 49vw;
+  transform: rotate(-5deg);
+  z-index: 3;
+}
+
+/* Timeo — haut droit */
+.torn--timeo {
+  top: 14vh; left: 72vw;
+  transform: rotate(7deg);
+  z-index: 4;
+}
+
+/* ── Smiley (bas gauche) ── */
+.concert-smiley {
+  position: absolute;
+  bottom: 7vh;
+  left:   4vw;
+  width:  clamp(162px, 19.8vw, 360px);
+  height: clamp(162px, 19.8vw, 360px);
+  transform: rotate(-15deg);
+}
+
+/* ── X PNG (haut droit) ── */
+.concert-x {
+  position: absolute;
+  top:   1vh;
+  right: 1vw;
+  width:  clamp(65px, 10vw, 200px);
+  height: clamp(55px, 10vw, 200px);
+  transform: rotate(-15deg);
+  z-index: 5;
+}
+
+.concert-x img,
+.concert-smiley img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ── Tag date papier déchiré ── */
+
+/* Macro clip-path partagée : déclarée en commentaire pour référence */
+/* Forme identique pour ::before (tranche) et span (surface) */
+
+.concert-date {
+  position: absolute;
+  bottom: 11vh;
+  left: 33vw;
+  transform: rotate(-1.5deg);
+  filter: drop-shadow(4px 7px 14px rgba(0,0,0,0.72));
+}
+
+/* ─ TRANCHE ─ */
+.concert-date::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  /* épaisseur + léger désalignement réaliste */
+  transform: translate(-2px, -4px) rotate(-0.4deg);
+
+  background: #fffaf3;
+
+  clip-path: polygon(
+    0% 12%,
+    2% 4%, 5% 1%, 7% 11%,
+    10% 0%, 13% 7%, 16% 2%,
+    19% 15%, 22% 3%, 25% 0%,
+    28% 10%, 31% 1%, 34% 18%,
+    37% 6%, 40% 0%, 43% 12%,
+    46% 2%, 49% 8%, 52% 0%,
+    55% 14%, 58% 3%, 61% 1%,
+    64% 9%, 67% 0%, 70% 16%,
+    73% 4%, 76% 11%, 79% 0%,
+    82% 6%, 85% 2%, 88% 13%,
+    91% 1%, 94% 8%, 97% 0%,
+    100% 5%,
+
+    100% 87%,
+
+    98% 100%, 95% 91%, 92% 97%,
+    89% 84%, 86% 100%, 83% 88%,
+    80% 96%, 77% 81%, 74% 100%,
+    71% 90%, 68% 98%, 65% 86%,
+    62% 100%, 59% 92%, 56% 97%,
+    53% 83%, 50% 100%, 47% 89%,
+    44% 95%, 41% 80%, 38% 100%,
+    35% 91%, 32% 99%, 29% 87%,
+    26% 100%, 23% 85%, 20% 94%,
+    17% 100%, 14% 90%, 11% 98%,
+    8% 84%, 5% 100%, 2% 92%,
+    0% 100%
+  );
+
+  filter: drop-shadow(0 0 8px rgba(0,0,0,0.35));
+}
+
+/* ─ SURFACE ─ */
+.concert-date span {
+  position: relative;
+  z-index: 1;
+  display: block;
+
+  background: var(--rr-beige);
+
+  padding: clamp(18px, 2.8vh, 44px)
+           clamp(36px, 4.2vw, 76px)
+           clamp(22px, 3.2vh, 52px);
+
+  font-family: var(--font);
+  font-size: clamp(20px, 2.8vw, 52px);
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+
+  text-align: center;
+  white-space: nowrap;
+
+  color: var(--rr-orange);
+
+  clip-path: polygon(
+    0% 8%,
+    5% 0%, 12% 17%, 20% 1%, 28% 0%,
+    36% 14%, 44% 2%, 52% 19%, 60% 0%,
+    68% 11%, 76% 0%, 84% 16%, 92% 1%,
+    100% 7%,
+    100% 93%,
+    92% 100%, 84% 81%, 76% 100%, 68% 89%,
+    60% 100%, 52% 85%, 44% 100%, 36% 92%,
+    28% 100%, 20% 83%, 12% 100%, 5% 91%,
+    0% 100%
+  );
+
+  text-shadow:
+    0 0 2.5vw var(--rr-orange-glow),
+    3px 4px 0 rgba(0,0,0,0.9);
+}
+
+/* ── "READY FOR THE RIOTT?" ── */
+.concert-title {
+  position: absolute;
+  bottom: 7vh;
+  right:  7vw;
+  font-family: var(--font);
+  font-size: clamp(20px, 5.5vw, 90px);
+  line-height: 1.05;
+  color: var(--rr-red);
+  text-align: right;
+  transform: rotate(6deg);
+  transform-origin: right bottom;
+  letter-spacing: 0.03em;
+  text-shadow:
+    0 0 2.5vw var(--rr-red-glow),
+    3px 4px 0  rgba(0,0,0,0.9);
+}
+
+/* ════════════════════════════════════════════════════════════
+   ANIMATIONS — SLIDE CONCERT
+════════════════════════════════════════════════════════════ */
+
+/* Les éléments du slide concert restent visibles (opacity contrôlé par fill-mode:both
+   des animations d'entrée, et par le fondu du slide parent à la sortie) */
+
+/* Photos — glissent depuis le bas avec léger scale */
+@keyframes evan-in  { from { opacity:0; transform: rotate(-8deg) translateY(50px) scale(0.8); } to { opacity:1; transform: rotate(-8deg)  scale(1); } }
+@keyframes paul-in  { from { opacity:0; transform: rotate(4deg)  translateY(50px) scale(0.8); } to { opacity:1; transform: rotate(4deg)   scale(1); } }
+@keyframes lana-in  { from { opacity:0; transform: rotate(-5deg) translateY(50px) scale(0.8); } to { opacity:1; transform: rotate(-5deg)  scale(1); } }
+@keyframes timeo-in { from { opacity:0; transform: rotate(7deg)  translateY(50px) scale(0.8); } to { opacity:1; transform: rotate(7deg)   scale(1); } }
+
+/* Photos — battement de cœur (double pulsation) */
+@keyframes hb-evan  { 0%,100%{transform:rotate(-8deg) scale(1);} 14%{transform:rotate(-8deg) scale(1.025);} 28%{transform:rotate(-8deg) scale(1);} 42%{transform:rotate(-8deg) scale(1.025);} 70%{transform:rotate(-8deg) scale(1);} }
+@keyframes hb-paul  { 0%,100%{transform:rotate(4deg)  scale(1);} 14%{transform:rotate(4deg)  scale(1.025);} 28%{transform:rotate(4deg)  scale(1);} 42%{transform:rotate(4deg)  scale(1.025);} 70%{transform:rotate(4deg)  scale(1);} }
+@keyframes hb-lana  { 0%,100%{transform:rotate(-5deg) scale(1);} 14%{transform:rotate(-5deg) scale(1.025);} 28%{transform:rotate(-5deg) scale(1);} 42%{transform:rotate(-5deg) scale(1.025);} 70%{transform:rotate(-5deg) scale(1);} }
+@keyframes hb-timeo { 0%,100%{transform:rotate(7deg)  scale(1);} 14%{transform:rotate(7deg)  scale(1.025);} 28%{transform:rotate(7deg)  scale(1);} 42%{transform:rotate(7deg)  scale(1.025);} 70%{transform:rotate(7deg)  scale(1);} }
+
+/* Smiley & X — pop avec rebond */
+@keyframes smiley-pop   { from { opacity:0; transform: rotate(-15deg) scale(0.1); } to { opacity:1; transform: rotate(-15deg) scale(1); } }
+@keyframes smiley-swing { 0% { transform: rotate(-15deg); } 50% { transform: rotate(15deg);  } 100% { transform: rotate(-15deg); } }
+@keyframes x-pop        { from { opacity:0; transform: rotate(-10deg) scale(0.1); } to { opacity:1; transform: rotate(-10deg) scale(1); } }
+@keyframes x-swing      { 0% { transform: rotate(-10deg); } 50% { transform: rotate(10deg);  } 100% { transform: rotate(-10deg); } }
+
+/* Date — tombe depuis le haut */
+@keyframes date-drop {
+  from { opacity:0; transform: rotate(-1.5deg) translateY(-60px); }
+  to   { opacity:1; transform: rotate(-1.5deg) translateY(0);     }
+}
+
+/* Déclenchement séquentiel quand le slide devient actif */
+.slide--concert.is-active .torn--evan  { animation: evan-in  0.65s var(--ease-out) 0.2s both, hb-evan  16s ease-in-out 2.65s infinite; }
+.slide--concert.is-active .torn--paul  { animation: paul-in  0.65s var(--ease-out) 0.8s both, hb-paul  16s ease-in-out 2.65s infinite; }
+.slide--concert.is-active .torn--lana  { animation: lana-in  0.65s var(--ease-out) 1.4s both, hb-lana  16s ease-in-out 2.65s infinite; }
+.slide--concert.is-active .torn--timeo { animation: timeo-in 0.65s var(--ease-out) 2.0s both, hb-timeo 16s ease-in-out 2.65s infinite; }
+
+/* Smiley & X : apparaissent après Tim */
+.slide--concert.is-active .concert-smiley {
+  animation:
+    smiley-pop   0.55s cubic-bezier(0.34,1.56,0.64,1) 2.5s  both,
+    smiley-swing 4s    ease-in-out                     3.05s infinite;
+}
+.slide--concert.is-active .concert-x {
+  animation:
+    x-pop   0.55s cubic-bezier(0.34,1.56,0.64,1) 2.3s  both,
+    x-swing 4s    ease-in-out                     2.85s infinite;
+}
+
+.slide--concert.is-active .concert-date   { animation: date-drop  0.7s  var(--ease-out)                 2.7s both; }
+
+/* Titre géré par JS (typewriter) — le glow démarre après la fin de frappe */
+.slide--concert.is-active .concert-title  {
+  animation: title-glow 3s ease-in-out 5.3s infinite alternate;
+}
+
+/* ════════════════════════════════════════════════════════════
+   SLIDES FUN FACT — BASE
+════════════════════════════════════════════════════════════ */
+.slide--funfact {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 7vh;
+  gap: 3vh;
+}
+
+/* Titre "FUN FACT :" — centré par défaut */
+.ff-title {
+  font-family: var(--font);
+  font-size: clamp(55px, 6.8vw, 130px);
+  line-height: 1;
+  color: var(--rr-red);
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-shadow:
+    0 0 3vw var(--rr-red-glow),
+    2px 3px 0 rgba(0,0,0,0.85);
+}
+
+/* Glow actif uniquement quand le slide est visible */
+.slide.is-active .ff-title {
+  animation: title-glow 3.5s ease-in-out infinite alternate;
+}
+
+/* Variante gauche (slide QR concerts uniquement) */
+.ff-title--left {
+  text-align: left;
+}
+
+/* Variante "LAST FUN FACT" — plus grand, centré, 2 lignes */
+.ff-title--last {
+  font-size: clamp(60px, 9vw, 160px);
+  line-height: 0.95;
+  text-align: center;
+}
+
+@keyframes title-glow {
+  from { text-shadow: 0 0 1.5vw rgba(196,0,26,0.5),  2px 3px 0 rgba(0,0,0,0.85); }
+  to   { text-shadow: 0 0 3.5vw rgba(196,0,26,0.95), 2px 3px 0 rgba(0,0,0,0.85); }
+}
+
+.ff-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3.5vh;
+  text-align: center;
+  margin-top: 1vh;
+}
+
+.ff-line {
+  font-family: var(--font);
+  color: var(--rr-orange);
+  line-height: 1.18;
+  letter-spacing: 0.03em;
+  text-align: center;
+  text-shadow:
+    2px 3px 0 rgba(0,0,0,0.9),
+    0 0 1.5vw rgba(224,96,16,0.25);
+}
+
+.ff-line--xl { font-size: clamp(48px, 5.5vw, 106px); }
+.ff-line--lg { font-size: clamp(34px, 4vw,  78px);  }
+.ff-line--md { font-size: clamp(26px, 3.2vw, 62px); }
+
+/* ════════════════════════════════════════════════════════════
+   SLIDE RAIDERS
+════════════════════════════════════════════════════════════ */
+.slide--raiders {
+  padding: 6vh 5vw;
+}
+
+.raiders-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6vw;
+  margin-top: 2vh;
+}
+
+.raiders-layout .ff-line {
+  text-align: left;
+  flex: 0 1 auto;
+}
+
+.raiders-qr {
+  flex-shrink: 0;
+  background: #fff;
+  padding: clamp(8px, 0.7vw, 14px);
+  border: clamp(3px, 0.3vw, 6px) solid var(--rr-red);
+  box-shadow:
+    0 0 0 2px rgba(196,0,26,0.35),
+    4px 6px 24px rgba(0,0,0,0.7);
+}
+
+.raiders-qr img {
+  display: block;
+  width:  clamp(170px, 18vw, 340px);
+  height: clamp(170px, 18vw, 340px);
+  object-fit: contain;
+}
+
+/* ════════════════════════════════════════════════════════════
+   SLIDE QR CONCERTS
+════════════════════════════════════════════════════════════ */
+.slide--qr {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 5vh 5vw;
+}
+
+.qr-layout {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 6vw;
+}
+
+.qr-left {
+  flex: 0 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3vh;
+}
+
+.qr-left .ff-line {
+  text-align: left;
+}
+
+.qr-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4vh;
+  flex-shrink: 0;
+}
+
+.qr-card {
+  background: #fff;
+  padding: clamp(7px, 0.6vw, 12px);
+  border: clamp(2px, 0.25vw, 5px) solid var(--rr-red);
+  box-shadow:
+    0 0 0 clamp(1px, 0.15vw, 3px) rgba(196,0,26,0.4),
+    4px 6px 24px rgba(0,0,0,0.7);
+  animation: qr-tilt-odd  4s ease-in-out infinite alternate;
+}
+
+.qr-card:nth-child(2) {
+  animation: qr-tilt-even 4s ease-in-out infinite alternate;
+}
+
+@keyframes qr-tilt-odd  { from { transform: rotate(-4deg); } to { transform: rotate(-2deg); } }
+@keyframes qr-tilt-even { from { transform: rotate(2deg);  } to { transform: rotate(4deg);  } }
+
+.qr-card img {
+  display: block;
+  width:  clamp(150px, 16vw, 310px);
+  height: clamp(150px, 16vw, 310px);
+  object-fit: contain;
+}
+
+/* ════════════════════════════════════════════════════════════
+   SLIDE FOLLOW / BE A RAIDER
+════════════════════════════════════════════════════════════ */
+.slide--follow {
+  gap: 2vh;
+  padding-top: 6vh;
+}
+
+.follow-tagline {
+  font-family: var(--font);
+  font-size: clamp(30px, 3.8vw, 72px);
+  color: var(--rr-orange);
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-shadow: 2px 3px 0 rgba(0,0,0,0.9);
+}
+
+.follow-layout {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3vw;
+  margin-top: 1vh;
+  flex: 1;
+}
+
+.follow-side {
+  flex: 1;
+  text-align: center;
+}
+
+.follow-qr {
+  flex-shrink: 0;
+  background: #fff;
+  padding: clamp(8px, 0.7vw, 14px);
+  border: clamp(3px, 0.3vw, 6px) solid var(--rr-red);
+  box-shadow:
+    0 0 0 2px rgba(196,0,26,0.35),
+    4px 6px 24px rgba(0,0,0,0.7);
+}
+
+.follow-qr img {
+  display: block;
+  width:  clamp(200px, 22vw, 420px);
+  height: clamp(200px, 22vw, 420px);
+  object-fit: contain;
+}
